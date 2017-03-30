@@ -39,6 +39,17 @@ Navigator.withRoot(new HomeScreen())
 ## Rewriting history
 
 ```java
-
+navigator.rewriteHistory(new HistoryRewriter() {
+ @Override
+ public void rewriteHistory(Deque<Screen> history) {
+   if (!authenticator.isUserLoggedIn()) {
+     history.clear();
+     history.push(loginScreen);
+   } else {
+     history.push(homeScreen);
+   }
+ }
+}
+);
 ```
 
