@@ -15,7 +15,7 @@ Navigator.withRoot(root)
 # Implementing your own Transition
 
 ```java
-public class CrossfadeTransition implements Transition {
+public class AwesomeTransition implements Transition {
   @Override
   public void animate(View from, final View to, NavigationType navType, Direction direction, Callback callback) {
     // animate
