@@ -1,0 +1,1 @@
+![single-activity-architecture](https://github.com/wealthfront/magellan/blob/master/assets/single-activity-architecture.gif)
