@@ -16,4 +16,9 @@ Welcome to the Magellan wiki!
 - Advanced Navigation and manipulating the backstack
 - Debug: Logging and Events 
 
+# FAQ
+
+[[Why Magellan?|Why-Magellan]]
+[[Why yet another navigation library?|Why-yet-another-navigation-library%3F]]
+
 ![magellan logo](https://github.com/wealthfront/magellan/blob/master/assets/magellan_icon_web_hi_res_512.png)
