@@ -22,4 +22,6 @@ Welcome to the Magellan wiki!
 
 [[Why yet another navigation library?|Why-yet-another-navigation-library?]]
 
+[[Can I use Magellan for only parts of my app?|Using-Magellan-for-only-parts-of-an-app]]
+
 ![magellan logo](https://github.com/wealthfront/magellan/blob/master/assets/magellan_icon_web_hi_res_512.png)
