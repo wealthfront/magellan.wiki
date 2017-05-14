@@ -1,4 +1,4 @@
-The foundation [Google](www.google.com) wants you to use for making Android apps consists of `Activity`s and `Fragment`s. Unfortunately, there are significant problems with these foundational components. Magellan is our attempt to provide a foundation for building great Android apps, without the problems associated with `Activity`s and `Fragment`s.
+The foundation [Google](https://www.google.com) wants you to use for making Android apps consists of `Activity`s and `Fragment`s. Unfortunately, there are significant problems with these foundational components. Magellan is our attempt to provide a foundation for building great Android apps, without the problems associated with `Activity`s and `Fragment`s.
 
 # Problems with Activity and Fragments
 
