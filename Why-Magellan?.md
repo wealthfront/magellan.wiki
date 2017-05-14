@@ -14,9 +14,11 @@ Here is a summary of the main issues:
 
 # Solution
 
- - Reduce interaction with `Activity`s/`Fragment`s by using a Single `Activity` Architecture
- - Create simple, consistent lifecycle for `Screen`s
- - Let `Screen`s survive rotation, but not views
- - Use our own navigation system to avoid annoying serialization
- - Make `Screen`s simple, easy-to-test java objects
- - Separate the logic from the views for simpler testing
+Magellan attempts to avoid the problems with `Activity`s and `Fragment`s by:
+
+ - Reducing interaction with `Activity`s/`Fragment`s by using a Single `Activity` Architecture
+ - Creating a simple, consistent lifecycle for `Screen`s
+ - Letting `Screen`s survive rotation, but not views
+ - Using our own navigation system to avoid annoying serialization
+ - Making `Screen`s simple, easy-to-test java objects
+ - Separating the logic from the views for simpler testing
