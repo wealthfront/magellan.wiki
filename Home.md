@@ -9,8 +9,8 @@ Welcome to the Magellan wiki!
 # Magellan advanced use
 
 - [[Dialogs|Dialogs]]
-- Menu
 - [[Action Bar (or Toolbar)|Working-With-The-Action-Bar]]
+- [[Menu|Working-With-The-Action-Bar#optional-but-useful-adding-a-menu]]
 - ScreenGroup (example: Tabs)
 - [[Transitions|Transitions]]
 - Advanced Navigation and manipulating the backstack
