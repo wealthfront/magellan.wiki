@@ -1,12 +1,11 @@
-In order to navigate from Screen to Screen, you need to use the Navigator.
+In order to navigate from `Screen` to `Screen`, you need to use the `Navigator`.
 
-The Navigator need to be implemented in a way that survives rotation, and is responsible for:
-them)
- - Screen navigation
- - Backstack (and you get **full control** of it)
- - Animations between Screens (there is default ones, and you can override
+The `Navigator` needs to be implemented in a way that survives rotation, and is responsible for:
+ - `Screen` navigation
+ - Backstack control (and you get **full control** of it)
+ - Animations between `Screen`s (there are defaults, and you can override them if necessary)
 
-# Creating a Navigator
+# Creating a `Navigator`
 
 ```java
 Navigator.withRoot(new HomeScreen()).build();
@@ -45,5 +44,11 @@ navigator.navigate(new HistoryRewriter() {
     // Change history
   }
 });
+```
+
+## Overriding the default transition
+
+```java
+navigator.overrideTransition(new TransitionToUseInsteadOfDefault()).goTo(new Screen());
 ```
 
