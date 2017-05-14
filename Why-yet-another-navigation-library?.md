@@ -1,6 +1,6 @@
 There are already other libraries that rest on the exact same ideas as Magellan. Why create another one?
 
-The first reason is that when Magellan was started, those library weren't available yet. The second is that Magellan focuses first and foremost on **simplicity**.
+The first reason is that when Magellan was started, those libraries weren't available yet. The second is that Magellan focuses first and foremost on **simplicity**.
 
 Magellan only has 2 classes you absolutely need to know about: `Screen` and `Navigator`.
 
