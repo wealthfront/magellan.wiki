@@ -18,9 +18,9 @@ Welcome to the Magellan wiki!
 
 # FAQ
 
-[[Why Magellan?|Why-Magellan?]]
-
 [[Why yet another navigation library?|Why-yet-another-navigation-library?]]
+
+[[Why Magellan?|Why-Magellan?]]
 
 [[Can I use Magellan for only parts of my app?|Using-Magellan-for-only-parts-of-an-app]]
 
