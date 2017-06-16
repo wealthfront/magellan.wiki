@@ -11,7 +11,7 @@ Welcome to the Magellan wiki!
 - [[Dialogs|Dialogs]]
 - [[Action Bar (or Toolbar)|Working-With-The-Action-Bar]]
 - [[Menu|Working-With-The-Action-Bar#optional-but-useful-adding-a-menu]]
-- ScreenGroup (example: Tabs)
+- [[ScreenGroup (example: Tabs)|Implementing-Tabs-or-other-"Screens-into-a-Screen"-UI,-using-ScreenGroup]]
 - [[Transitions|Transitions]]
 - Advanced Navigation and manipulating the backstack
 - Debug: Logging and Events 
