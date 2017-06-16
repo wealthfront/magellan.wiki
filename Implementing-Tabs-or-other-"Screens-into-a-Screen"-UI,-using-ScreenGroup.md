@@ -1,6 +1,6 @@
-Implementing tabs, or any other "Screens into a Screen" UI should be pretty easy using [ScreenGroup](https://github.com/wealthfront/magellan/blob/master/magellan-library/src/main/java/com/wealthfront/magellan/ScreenGroup.java)
+Implementing Tabs, or any other "Screens into a Screen" UI should be pretty easy using [ScreenGroup](https://github.com/wealthfront/magellan/blob/master/magellan-library/src/main/java/com/wealthfront/magellan/ScreenGroup.java)
 
-# Example: tabs
+# Example: Tabs
 
 `BaseTabsScreen.java`
 ```java
