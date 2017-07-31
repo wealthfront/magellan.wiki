@@ -55,6 +55,7 @@ public class TabsView extends BaseScreenView<BaseTabsScreen> {
   private void initPager(Context context, List<? extends Screen> tabScreens) {
     TabsAdapter tabsAdapter = new TabsAdapter(context, tabScreens);
     pager.setAdapter(tabsAdapter);
+    pager.setOffscreenPageLimit(Integer.MAX_VALUE);
     pager.addOnPageChangeListener(new TabLayoutOnPageChangeListener(tabLayout));
 
     tabLayout.setTabsFromPagerAdapter(tabsAdapter);
