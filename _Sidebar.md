@@ -1,0 +1,4 @@
+[[Thinking in Magellan]]
+[Getting started with Magellan in your project](https://github.com/wealthfront/magellan/blob/master/README.md)
+[[Library Architecture and Design]]
+[[Migrating from Magellan 1.x]]
