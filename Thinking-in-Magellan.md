@@ -63,7 +63,7 @@ class MyFirstStep : Step<MyFirstStepBinding>(MyFirstStepBinding::inflate) {
 }
 ```
 
-# Child `Step`s and `LifecycleAware` components
+# `LifecycleAware` components and child `Step`s
 
 A core concept in Magellan is **lifecycle propagation**.
 
