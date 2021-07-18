@@ -1,1 +1,1 @@
-**Made with `💚 ` by the [Wealthfront](https://www.wealthfront.com/engineering) Android Team.**
+**Made with 💚 by the [Wealthfront](https://www.wealthfront.com/engineering) Android Team.**
