@@ -9,7 +9,6 @@ This page assumes no knowledge of Magellan, but should still be helpful for thos
 Magellan is a simple, flexible, and practical navigation framework.
 
 - **Simple**: Simple and powerful abstractions and smart encapsulation make reasoning through code simpler.
-   - Or: Magellan is built on only a handful of core concepts that are easy to learn and reason about.
 - **Flexible**: The infinitely-nestable structure allows for many different styles of structuring an app and navigating between pages.
 - **Practical**: We pay special attention to simplifying common patterns and removing day-to-day boilerplate.
 
@@ -198,5 +197,5 @@ Every Step, Journey, and app are different, and may need different setups for na
 - A `Journey` driven by an explicit state machine rather than using a backstack
 - A `Step` that emits something other than a `View`, like a data model to be used in a recyclable list
 
-For more information on the various extension points available in Magellan, check out [[Library architecture and design]].
+Magellan is built to be flexible, and can easily accommodate these setups. For more information on the various extension points available in Magellan, check out [[Library architecture and design]].
 
