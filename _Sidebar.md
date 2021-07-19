@@ -4,8 +4,6 @@
 
 **[[Library Architecture and Design]]**
 
-**[[Provided and Custom Components]]**
-
 **[[Migrating from Magellan 1.x]]**
 
 ---
