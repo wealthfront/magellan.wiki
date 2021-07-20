@@ -8,9 +8,10 @@ This page assumes no knowledge of Magellan, but should still be helpful for thos
 
 Magellan is a simple, flexible, and practical navigation framework.
 
-- **Simple**: Simple and powerful abstractions and smart encapsulation make reasoning through code simpler.
+- **Simple**: Intuitive abstractions and encapsulation make it easy to reason through code.
 - **Flexible**: The infinitely-nestable structure allows for many different styles of structuring an app and navigating between pages.
 - **Practical**: We pay special attention to simplifying common patterns and removing day-to-day boilerplate.
+- **Testable**: Plain objects that are easy to instantiate make testing simple.
 
 # The first `Step`
 
