@@ -6,6 +6,7 @@
 - `RxDisposer`: An RxJava 2 composite disposable that is disposed in `hide()`.
 - `RxUnsubscriber`: An RxJava 1 composite subscription that is unsubscribed in `hide()`.
 - `Navigator`: A `View`-based navigator with a simple backstack. Handles transitions and the lifecycle of child `Navigable`s. Useful for most `Journey`s.
+  - If you want to use a custom `Navigator` implementation in a Journey of yours, create your own `LifecycleAwareComponent` that navigates how you want and attach it to a `Step` of yours. A more in depth guide will come soon, feel free to [create an issue](https://github.com/wealthfront/magellan/issues/new) to get it prioritized higher.
 - `ComposeNavigator` (coming soon): Same as `Navigator` above, but for Jetpack Compose.
 
 # Writing a custom component
