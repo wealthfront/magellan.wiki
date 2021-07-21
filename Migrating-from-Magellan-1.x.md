@@ -30,7 +30,7 @@ When navigating from 1.x to 2.x, you have a few options. The main goal is to pro
 
 The most simple version is to put navigation methods directly in the `Expedition`, and inject that into your `Screen`s. At a certain size, however, this gets cumbersome; the next simplest solution is to break it up into smaller, injectable `Router`s that use the `Expedition`’s `Navigator` to navigate between pages.
 
-> **Warning**: It's important not to inject these routers into Magellan 2.x `Journey`s or `Step`s, as this will allow children to navigate away from their parents without the parents' knowledge. While this is not technically wrong, it makes navigation **much** harder to reason about, and should therefore be avoided. This is a similar idea to why all coroutines must live in a `CoroutineScope`.
+> **Warning**: It's important not to inject these routers into Magellan 2.x `Journey`s or `Step`s, as this will allow children to navigate away from their parents without the parents' knowledge. While this is not technically wrong, it makes navigation *much* harder to reason about, and should therefore be avoided. This is a similar idea to why all coroutines must live in a `CoroutineScope`.
 
 ```kotlin
 class MyExpedition : Expedition(...) {
