@@ -4,6 +4,8 @@
 
 **[[Library Architecture and Design]]**
 
+**[[Provided and Custom LifecycleAware Components]]**
+
 **[[Migrating from Magellan 1.x]]**
 
 ---
