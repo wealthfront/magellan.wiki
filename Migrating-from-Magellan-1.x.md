@@ -1,4 +1,5 @@
 > Welcome to Magellan! We're working hard on an update; this is the work-in-progress documentation for that update. For the old documentation, see our old wiki page, [[Magellan 1.x Home]]. If you have questions/comments/suggestions for the new documentation, please [submit an issue](https://github.com/wealthfront/magellan/issues/new) and we'll explain ourselves better.
+
 # Backwards compatibility
 
 We put in a lot of work to make `Screen`s work almost exactly the same as before. The few breaking changes can be found below, but for the most part, most `Screen` logic will work just fine.
