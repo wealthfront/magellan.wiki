@@ -10,4 +10,6 @@
 
 ---
 
+[[Magellan 1.x Home]]
+
 [Open an issue](https://github.com/wealthfront/magellan/issues/new)
