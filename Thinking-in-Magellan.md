@@ -21,10 +21,12 @@ The best place to start exploring Magellan is with the `Step` class. A `Step` en
 
 Let’s start with a “Hello world” example:
 
+### MyFirstStep.kt
 ```kotlin
 class MyFirstStep : Step<MyFirstStepBinding>(MyFirstStepBinding::inflate)
 ```
 
+### my_first_step.xml
 ```xml
 <TextView
     xmlns:android="http://schemas.android.com/apk/res/android"
