@@ -15,7 +15,7 @@ Magellan is a simple, flexible, and practical navigation framework.
 
 # The first `Step`
 
-The best place to start exploring Magellan is with the `Step` class. A `Step` encapsulates business logic and its associated UI.
+The best place to start exploring Magellan is with the `Step` class. `Step`s are the most basic building block of Magellan navigation. Each `Step` encapsulates business logic and its associated UI.
 
 ## Hello world!
 
@@ -43,7 +43,7 @@ You’ll notice a few things here right off the bat:
 
 We’ll leave the xml files to the imagination for the rest of this doc, except where necessary. There's nothing non-standard about them.
 
-## Adding logic and a lifecycle
+## Component lifecycle and adding logic
 
 `Step`s have a lifecycle very similar to fragments or activities, but simpler.
 
