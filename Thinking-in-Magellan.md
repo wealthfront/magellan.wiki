@@ -19,14 +19,14 @@ The best place to start exploring Magellan is with the `Step` class. `Step`s are
 
 ## Hello world!
 
-Let’s start with a “Hello world” example:
+Suppose that we are building a virtual travel guide for famous landmarks. Let's define a static welcome screen:
 
 ### MyFirstStep.kt
 ```kotlin
-class MyFirstStep : Step<MyFirstStepBinding>(MyFirstStepBinding::inflate)
+class HomeStep : Step<HomeStepBinding>(HomeStepBinding::inflate)
 ```
 
-### my_first_step.xml
+### home_step.xml
 ```xml
 <TextView
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -38,10 +38,8 @@ class MyFirstStep : Step<MyFirstStepBinding>(MyFirstStepBinding::inflate)
 
 You’ll notice a few things here right off the bat:
 
-- A simple static screen needs no logic and very little boilerplate.
+- A simple screen needs no logic and very little boilerplate.
 - `Step`s use ViewBinding to attach their XML views. The class is parameterized with the binding class associated with it so it can be used in lifecycle methods, which we'll explore in the next section. (Jetpack Compose support is coming soon)
-
-We’ll leave the xml files to the imagination for the rest of this doc, except where necessary. There's nothing non-standard about them.
 
 ## Component lifecycle and adding logic
 
@@ -49,9 +47,9 @@ We’ll leave the xml files to the imagination for the rest of this doc, except 
 
 | State     | Enter event | Exit event  | Description                                                                                                                                                                  |
 | --------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Destroyed | N/A         | N/A         | Only happens directly after `init` or after being destroyed.                                                                                                                 |
-| Created   | `create()`  | `destroy()` | This object is created, but is **not** currently displayed. At this point, dependency injection has probably happened, but no views exist and no `Activity` context is held. |
-| Shown     | `show()`    | `hide()`    | This object is currently displayed (i.e. if it has an associated view, it exists and is being shown to the user). Analogous to `onStart()`/`onStop()`.                       |
+| Destroyed | N/A         | N/A         | Happens directly after `init` or after being destroyed.                                                                                                                 |
+| Created   | `create()`  | `destroy()` | This object is created, but is **not** currently displayed. At this point, but no views exist and no `Activity` context is held. This is a good time to perform dependency injection. |
+| Shown     | `show()`    | `hide()`    | This object is currently displayed (i.e. if it has an associated view, it exists and is being shown to the user). Analogous to `Activity.onStart()`/`Activity.onStop()`.                       |
 | Resumed   | `resume()`  | `pause`     | This object is currently in focus (i.e. if it has an associated view, it is receiving touch events from the user).                                                           |
 
 
