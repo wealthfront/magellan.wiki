@@ -15,7 +15,7 @@ Magellan is a simple, flexible, and practical navigation framework.
 
 # The first `Step`
 
-The best place to start exploring Magellan is with the `Step` class. `Step`s are the most basic building block of Magellan navigation. Each `Step` encapsulates business logic and its associated UI.
+The best place to start exploring Magellan is with the `Step` component. `Step`s are the most basic building block of Magellan navigation. Each `Step` encapsulates business logic and its associated UI.
 
 ## Hello world!
 
@@ -52,16 +52,58 @@ You’ll notice a few things here right off the bat:
 | Shown     | `show()`    | `hide()`    | This object is currently displayed (i.e. if it has an associated view, it exists and is being shown to the user). Analogous to `Activity.onStart()`/`Activity.onStop()`.                       |
 | Resumed   | `resume()`  | `pause`     | This object is currently in focus (i.e. if it has an associated view, it is receiving touch events from the user).                                                           |
 
-
-Add logic to a screen by overriding the appropriate method, just like you would in an activity, fragment, or lifecycle observer.
+Add logic to a screen by overriding the appropriate method, just like you would in an Activity, Fragment, or lifecycle observer.
 
 ```kotlin
-class MyFirstStep : Step<MyFirstStepBinding>(MyFirstStepBinding::inflate) {
+class HomeStep : Step<HomeStepBinding>(HomeStepBinding::inflate) {
   override fun onShow(context: Context, binding: MyFirstStepBinding) {
-    binding.headlineTextView.text = "Hello world!"
+    apiClient.fetchDestinations(Continent.AUSTRALIA)({ destinations ->
+      binding.desinationList.setDestinations(destinations)
+    })
   }
 }
 ```
+
+# A `Journey` has multiple `Step`s
+
+To show multiple Steps sequentially, i.e. navigate around the app, Magellan provides the `Journey`s component.
+
+Under the hood, `Journey`**s are `Step`s with their own `Navigator` attached**. They have the same lifecycle as a `Step`, and the same ability to display UI to represent state (for example, a `Journey` for user signup could use a progress bar to show how many steps are left in the signup process).
+
+> `Step`s and `Journey`s are both provided implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [Library architecture and design](craftdocs://open?blockId=8434522F-4FA4-4F7A-AE26-0EB1CD8528FA&spaceId=4a845995-f766-f255-6207-a137b91ffdca).
+
+## Navigation is simple and safe
+
+To navigate to the next `Step` in a `Journey`, you can simply call `Navigator.goTo(…)`, passing the instance of the next `Step`, like so:
+
+```kotlin
+class RootJourney : Journey<RootJourneyBinding>(
+  AustralianJourneyBinding::inflate,
+  // Journeys need to have a ScreenContainer in which to perform navigation
+  RootJourneyBinding::screenContainer
+) {
+
+  override fun onCreate(context: Context) {
+    // Navigating while not shown is fine, and any transitions will be skipped.
+    // Using goTo while nothing is on the backstack is also fine, and a good way to set up initial state.
+    // Navigation events between Steps are usually handled by passing lambdas into Steps to handle
+    // user events. This has the side effect of making Steps highly reusable.
+    navigator.goTo(HomeStep(onNextButtonClicked = { goToNextStep() })
+  }
+
+  private fun goToNextStep() = navigator.goTo(MyNextStep(/* ... */))
+}
+```
+
+Since we pass an instance of our next `Step` into `goTo()`, we can provide dependencies in the Step's constructor. We highly recommend you use a dependency injection framework like Dagger to handle most dependencies, but navigational events should be passed into the constructor so that the `Journey` can handle the responsibility of navigation between its children.
+
+## Each journey maintains its own backstack
+
+A result of this structure is that each Journey maintains its own backstack. This means that each `Journey` is fully encapsulated, and that `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](craftdocs://open?blockId=1C046B47-8551-4EC4-A8D5-1639DA647AFD&spaceId=4a845995-f766-f255-6207-a137b91ffdca).)
+
+## A `Journey` can contain other `Journey`s
+
+Since `Journey`s are just fancy `Step`s, `Journey`s can have other `Journey`s on their backstack. This kind of nesting allows for encapsulation and reuse of `Journey`s in the same manner as `Step`s. It also means that Magellan's "backstack" is more accurately thought of as a tree of navigation nodes.
 
 # `LifecycleAware` components and child `Step`s
 
@@ -146,46 +188,6 @@ Adding a child `Step` is the same as adding any other `LifecyleAware` component,
 
 This allows you to break complex `Step`s into smaller, more manageable ones that can also be reused in different places.
 
-# A `Journey` has multiple `Step`s
-
-Nesting `Step`s inside of other `Step`s works well when you want to show all of the children at the same time, but sometimes you want to show Steps sequentially, i.e. navigate around the app. This is where `Journey`s come in.
-
-`Journey`**s are simply `Step`s with a backstack-based `Navigator` attached by default**. They have the same lifecycle, same ability to attach lifecycle components, and same ability to display UI to represent state (for example, a `Journey` for user signup could use a progress bar to show how many steps are left in the signup process).
-
-> `Step`s and `Journey`s are both provided implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [Library architecture and design](craftdocs://open?blockId=8434522F-4FA4-4F7A-AE26-0EB1CD8528FA&spaceId=4a845995-f766-f255-6207-a137b91ffdca).
-
-## Navigation is simple and safe
-
-To navigate to the next `Step` in a `Journey`, you can simply call `Navigator.goTo(…)`, passing the instance of the next `Step`, like so:
-
-```kotlin
-class MyFirstJourney : Journey<MyFirstJourneyBinding>(
-  MyFirstJourneyBinding::inflate,
-  // Journeys need to have a ScreenContainer in which to perform navigation
-  MyFirstJourneyBinding::screenContainer
-) {
-
-  override fun onCreate(context: Context) {
-    // Navigating while not shown is fine, and any transitions will be skipped.
-    // Using goTo while nothing is on the backstack is also fine, and a good way to set up initial state.
-    // Navigation events between Steps are usually handled by passing lambdas into Steps to handle
-    // user events. This has the side effect of making Steps highly reusable.
-    navigator.goTo(MyFirstStep(onNextButtonClicked = { goToNextStep() })
-  }
-
-  private fun goToNextStep() = navigator.goTo(MyNextStep(/* ... */))
-}
-```
-
-Since we pass an instance of our next `Step` into `goTo()`, we can provide dependencies in the Step's constructor. We highly recommend you use a dependency injection framework like Dagger to handle most dependencies, but navigational events should be passed into the constructor so that the `Journey` can handle the responsibility of navigation between its children.
-
-## Each journey maintains its own backstack
-
-A result of this structure is that each Journey maintains its own backstack. This means that each `Journey` is fully encapsulated, and that `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](craftdocs://open?blockId=1C046B47-8551-4EC4-A8D5-1639DA647AFD&spaceId=4a845995-f766-f255-6207-a137b91ffdca).)
-
-## A `Journey` can contain other `Journey`s
-
-Since `Journey`s are just fancy `Step`s, `Journey`s can have other `Journey`s on their backstack. This kind of nesting allows for encapsulation and reuse of `Journey`s in the same manner as `Step`s. It also means that the "backstack" is more accurately represented as a tree of navigation nodes.
 
 # Attaching to an Activity
 
