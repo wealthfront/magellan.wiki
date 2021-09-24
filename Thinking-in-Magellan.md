@@ -55,11 +55,11 @@ You’ll notice a few things here right off the bat:
 Add logic to a screen by overriding the appropriate method, just like you would in an Activity, Fragment, or lifecycle observer.
 
 ```kotlin
-class HomeStep : Step<HomeStepBinding>(HomeStepBinding::inflate) {
-  override fun onShow(context: Context, binding: MyFirstStepBinding) {
-    apiClient.fetchDestinations(Continent.AUSTRALIA)({ destinations ->
-      binding.desinationList.setDestinations(destinations)
-    })
+class AustraliaStep : Step<AustraliaStepBinding>(AustraliaStepBinding::inflate) {
+  override fun onShow(context: Context, binding: AustraliaStepBinding) {
+    apiClient.fetchDestinationsForContinent(AUSTRALIA) { destinations ->
+      binding.destinationList.setDestinations(destinations)
+    }
   }
 }
 ```
@@ -78,7 +78,7 @@ To navigate to the next `Step` in a `Journey`, you can simply call `Navigator.go
 
 ```kotlin
 class RootJourney : Journey<RootJourneyBinding>(
-  AustralianJourneyBinding::inflate,
+  RootJourneyBinding::inflate,
   // Journeys need to have a ScreenContainer in which to perform navigation
   RootJourneyBinding::screenContainer
 ) {
@@ -95,15 +95,13 @@ class RootJourney : Journey<RootJourneyBinding>(
 }
 ```
 
-Since we pass an instance of our next `Step` into `goTo()`, we can provide dependencies in the Step's constructor. We highly recommend you use a dependency injection framework like Dagger to handle most dependencies, but navigational events should be passed into the constructor so that the `Journey` can handle the responsibility of navigation between its children.
-
 ## Each journey maintains its own backstack
 
-A result of this structure is that each Journey maintains its own backstack. This means that each `Journey` is fully encapsulated, and that `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](craftdocs://open?blockId=1C046B47-8551-4EC4-A8D5-1639DA647AFD&spaceId=4a845995-f766-f255-6207-a137b91ffdca).)
+Notice that, in the example above, all navigation calls occur at the Journey level. We can provide any Journey-level dependencies to Step constructors, as with the `onNextButtonClicked` callback. As a result of this structure, each Journey maintains its own backstack; `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](craftdocs://open?blockId=1C046B47-8551-4EC4-A8D5-1639DA647AFD&spaceId=4a845995-f766-f255-6207-a137b91ffdca).)
 
 ## A `Journey` can contain other `Journey`s
 
-Since `Journey`s are just fancy `Step`s, `Journey`s can have other `Journey`s on their backstack. This kind of nesting allows for encapsulation and reuse of `Journey`s in the same manner as `Step`s. It also means that Magellan's "backstack" is more accurately thought of as a tree of navigation nodes.
+Since `Journey`s are just fancy `Step`s, `Journey`s can have other `Journey`s on their backstack. This kind of nesting allows for encapsulation and reuse of `Journey`s in the same manner as `Step`s. It also means that Magellan's navigation "back stack" is more accurately represented as a tree.
 
 # `LifecycleAware` components and child `Step`s
 
