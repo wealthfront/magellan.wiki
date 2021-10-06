@@ -9,17 +9,17 @@ This page assumes no knowledge of Magellan, but should still be helpful for thos
 Magellan is a simple, flexible, and practical navigation framework.
 
 - **Simple**: Intuitive abstractions and encapsulation make it easy to reason through code.
-- **Flexible**: The infinitely-nestable structure allows for many different styles of structuring an app and navigating between pages.
+- **Flexible**: Magellan's infinitely-nestable structure allows for many different styles of structuring an app and navigating between pages.
 - **Practical**: We pay special attention to simplifying common patterns and removing day-to-day boilerplate.
 - **Testable**: Plain objects that are easy to instantiate make testing simple.
 
 # The first `Step`
 
-The best place to start exploring Magellan is with the `Step` component. `Step`s are the most basic building block of Magellan navigation. Each `Step` encapsulates business logic and its associated UI.
+The best place to start exploring Magellan is with the `Step` component. `Step`s are the most basic building block of Magellan navigation. Each `Step` encapsulates some business logic and its associated UI.
 
 ## Hello world!
 
-Suppose that we are building a virtual travel guide for famous landmarks. Let's define a static welcome screen:
+Suppose that we are building a virtual travel guide for famous landmarks. Let's first define a simple welcome screen:
 
 ### MyFirstStep.kt
 ```kotlin
@@ -38,12 +38,12 @@ class HomeStep : Step<HomeStepBinding>(HomeStepBinding::inflate)
 
 You’ll notice a few things here right off the bat:
 
-- A simple screen needs no logic and very little boilerplate.
-- `Step`s use ViewBinding to attach their XML views. The class is parameterized with the binding class associated with it so it can be used in lifecycle methods, which we'll explore in the next section. (Jetpack Compose support is coming soon)
+- A static screen needs no logic and requires very little boilerplate.
+- `Step`s use ViewBinding to attach their XML views. The `Step` is parameterized with its associated binding class, which allows this binding to be propagated into lifecycle methods. We'll explore this in the next section. (Jetpack Compose support is coming soon)
 
 ## Component lifecycle and adding logic
 
-`Step`s have a lifecycle very similar to fragments or activities, but simpler.
+`Step`'s lifecycle is similar to fragments or activities, but simpler.
 
 | State     | Enter event | Exit event  | Description                                                                                                                                                                  |
 | --------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,9 +68,9 @@ class AustraliaStep : Step<AustraliaStepBinding>(AustraliaStepBinding::inflate) 
 
 To show multiple Steps sequentially, i.e. navigate around the app, Magellan provides the `Journey`s component.
 
-Under the hood, `Journey`**s are `Step`s with their own `Navigator` attached**. They have the same lifecycle as a `Step`, and the same ability to display UI to represent state (for example, a `Journey` for user signup could use a progress bar to show how many steps are left in the signup process).
+Under the hood, `Journey`**s are `Step`s with their own `Navigator` attached**. They have the same lifecycle as a `Step`, and the same ability to display UI to represent state. For example, a `Journey` for user signup could display a progress bar to show how many `Step`s are left in the process.
 
-> `Step`s and `Journey`s are provided as minimal implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [Library architecture and design](craftdocs://open?blockId=8434522F-4FA4-4F7A-AE26-0EB1CD8528FA&spaceId=4a845995-f766-f255-6207-a137b91ffdca).
+> `Step`s and `Journey`s are provided as minimal implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [Library architecture and design](https://github.com/wealthfront/magellan/wiki/Library-architecture-and-design).
 
 ## Navigation is simple and safe
 
@@ -84,10 +84,10 @@ class RootJourney : Journey<RootJourneyBinding>(
 ) {
 
   override fun onCreate(context: Context) {
-    // Navigating while not shown is fine, and any transitions will be skipped.
+    // Navigating while not shown is supported; any transitions will be skipped.
     // Using goTo while nothing is on the backstack is also fine, and a good way to set up initial state.
     // Navigation events between Steps are usually handled by passing lambdas into Steps to handle
-    // user events. This has the side effect of making Steps highly reusable.
+    // user events. This convention has makes Steps highly reusable.
     navigator.goTo(HomeStep(onNextButtonClicked = { goToNextStep() })
   }
 
@@ -97,7 +97,9 @@ class RootJourney : Journey<RootJourneyBinding>(
 
 ## Each journey maintains its own backstack
 
-Notice in the example above that all navigation occurs at the `Journey` level. Objects required to interact with the `Journey`'s navigator are provided to `Step`s via constructor arguments, e.g. the `onNextButtonClicked` callback above. As a result of this structure, each Journey maintains its own backstack; `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](craftdocs://open?blockId=1C046B47-8551-4EC4-A8D5-1639DA647AFD&spaceId=4a845995-f766-f255-6207-a137b91ffdca).)
+Notice in the example above that all navigation occurs at the `Journey` level. Any dependencies required to interact with the `Journey`'s navigator are provided to `Step`s via constructor arguments, e.g. the `onNextButtonClicked` callback above. 
+
+As a result of this structure, each Journey maintains its own backstack; `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](https://github.com/wealthfront/magellan/wiki/Migrating-from-Magellan-1.x).)
 
 ## A `Journey` can contain other `Journey`s
 
@@ -120,9 +122,9 @@ If you dig into the code examples above, you will find that each `Journey`s prop
 
 ## Adding `LifecycleAware` components to a `Step`
 
-Say that you want to measure how long users spend on a particular `Step`. This concern can be factored into a custom `LifecycleAware` component that pauses and resumes its timer whenever the corresponding lifecycle event is fired. 
+Imagine that you want to measure how long users spend on a particular `Step`. You could factor this concern into a custom `LifecycleAware` class that pauses or resumes an internal timer whenever the corresponding lifecycle event is fired. 
 
-After you've built your metrics-gathering component, there are a few options for attaching it to a `LifecycleOwner` (e.g. `Step`).
+After you've built your metrics-gathering component, you have a few options for attaching it to a `LifecycleOwner` (e.g. `Step`).
 
 1. When the component is available at `Step` instantiation, you can use the property delegate `by attachFieldToLifecycle(…)`:
 
