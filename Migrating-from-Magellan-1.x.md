@@ -10,11 +10,11 @@ Coming soon!
 
 # Interoperation with Magellan 1.x
 
-The hard part about migrating is the awkward time where some of the codebase is using Magellan 2.x but some is still using 1.x.
+While adopting Magellan 2.x, you will most likely have a period when some of your codebase is still using Magellan 1.x paradigms.
 
-The two versions have very different navigation models that are inherently incompatible. Magellan 1.x has a more linked-list-like structure, where each screen is responsible for navigating to the next screen; Magellan 2.x has a tree-like, parent-focused structure, where parent `Journey`s are responsible for navigating between their children. If you're unfamiliar with Magellan 2.x's navigation paradigm, see [[Thinking in Magellan]].
+The two versions have very different navigation models that are inherently incompatible. Magellan 1.x's backstack has a flat, linked-list-like structure, where each screen is responsible for navigating to the next screen; Magellan 2.x has a tree-like, parent-focused structure, where parent `Journey`s are responsible for navigating between their children. If you're unfamiliar with Magellan 2.x's navigation paradigm, see [[Thinking in Magellan]].
 
-In general, the recommended way of making these two paradigms coexist in a single codebase is to use the `Expedition` (i.e. root `Journey`, the one attached to the `Activity`) to navigate between the two.
+To rectify the two, attach a `LegacyExpedition` to your Activity. This serves as a root `Journey`, providing a top-level backstack to allow interop between the 1.x and 2.x paradigms.
 
 ### Magellan 1.x navigation
 
