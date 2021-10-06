@@ -70,7 +70,7 @@ To show multiple Steps sequentially, i.e. navigate around the app, Magellan prov
 
 Under the hood, `Journey`**s are `Step`s with their own `Navigator` attached**. They have the same lifecycle as a `Step`, and the same ability to display UI to represent state. For example, a `Journey` for user signup could display a progress bar to show how many `Step`s are left in the process.
 
-> `Step`s and `Journey`s are provided as minimal implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [Library architecture and design](https://github.com/wealthfront/magellan/wiki/Library-architecture-and-design).
+> `Step`s and `Journey`s are provided as minimal implementations of the `Navigable` interface. To learn more about the class structure and implementation details of Magellan, you can skip to [[Library architecture and design]].
 
 ## Navigation is simple and safe
 
@@ -99,7 +99,7 @@ class RootJourney : Journey<RootJourneyBinding>(
 
 Notice in the example above that all navigation occurs at the `Journey` level. Any dependencies required to interact with the `Journey`'s navigator are provided to `Step`s via constructor arguments, e.g. the `onNextButtonClicked` callback above. 
 
-As a result of this structure, each Journey maintains its own backstack; `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [Migrating from Magellan 1](https://github.com/wealthfront/magellan/wiki/Migrating-from-Magellan-1.x).)
+As a result of this structure, each Journey maintains its own backstack; `Journey`s generally don't mutate the backstacks of other `Journey`s. (This is one of the major changes from Magellan 1, which you can find out more about at [[Migrating from Magellan 1]].)
 
 ## A `Journey` can contain other `Journey`s
 
