@@ -8,7 +8,11 @@ We put in a lot of work to make `Screen`s work almost exactly the same as before
 
 Coming soon!
 
-# Interoperation with Magellan 1.x
+## Screens vs Steps
+
+Coming soon!
+
+# Interoperation with Magellan 1.x navigation
 
 While adopting Magellan 2.x, you will most likely have a period when some of your codebase is still using Magellan 1.x paradigms.
 
