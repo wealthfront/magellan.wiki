@@ -8,13 +8,23 @@ We put in a lot of work to make `Screen`s work almost exactly the same as before
 
 Coming soon!
 
+## Migrating Screens to Magellan 2.x classes
+
+You cannot use Screens with `Journey` navigators - you must use Magellan 2.x base classes instead. This means you'll likely need to migrate existing `Screen`s accordingly when linking 1.x and 2.x code together.
+
+The biggest difference between Magellan 1.x's Screens and 2.x's `Step`s is that `Screen` classes are bound to a corresponding `ScreenView` by the framework. In contrast, `Step`s occupy a 'vertical slice' your application - by default implementing both business and view logic. Given this, there are a few ways to transform an existing `Screen` into Magellan 2.x paradigms:
+
+The first, and most obvious, is to directly convert the `Screen`/`ScreenView` pair into a `Step`: 1.) merge the view logic found in your ScreenView with your Screen and 2.) replace inline view inflation with View Binding.
+
+For a more flexible approach, change your existing `Screens` to extend `LegacyStep` as necessary. This allows you to separate Controllers and Views using familiar 1.x paradigms, while still extending 2.x's base classes.
+
 # Interoperation with Magellan 1.x navigation
 
-While adopting Magellan 2.x, you will most likely have a period when some of your codebase is still using Magellan 1.x paradigms.
+While adopting Magellan 2.x, you will most likely have a period when some of your codebase is still using Magellan 1.x paradigms. Much of this can be rectified by creating `Journey`s for new UI, and using `LegacyStep` as described above.
 
-However, the two versions have very different navigation models that are inherently incompatible. Magellan 1.x's backstack has a flat, linked-list-like structure, where each screen is responsible for navigating to the next screen; Magellan 2.x has a tree-like, parent-focused structure, where parent `Journey`s are responsible for navigating between their children. If you're unfamiliar with Magellan 2.x's navigation paradigm, see [[Thinking in Magellan]].
+However, sometimes this isn't feasible, so we must do something to rectify the very different navigation models of 1.x and 2.x. If you're unfamiliar with Magellan 2.x's navigation paradigm, see [[Thinking in Magellan]]. To summarize: Magellan 1.x's backstack has a flat, linked-list-like structure, where each screen is responsible for navigating to the next screen; Magellan 2.x has a tree-like, parent-focused structure, where parent `Journey`s are responsible for navigating between their children.
 
-To rectify the two, attach a `LegacyExpedition` to your Activity. This serves as a root `Journey` with a 1.x style backstack, allowing navigational interop at the top level.
+To rectify these, attach a `LegacyExpedition` to your Activity. This serves as a root `Journey` with a 1.x style backstack, allowing navigational interop at the top level.
 
 ### Magellan 1.x navigation
 
