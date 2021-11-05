@@ -30,8 +30,6 @@ Recall that in idiomatic Magellan 2.x, navigation logic should be confined to na
 
 While your legacy code will lack the tree-like navigational structure of 2.x described above, you can think of your existing navigation graph as living under a 'root' Journey (see LegacyExpedition above). Playing this idea forward, we can achieve 2.x paradigms simply by placing any new navigation logic inside our root Journey class, and then injecting this Journey into Screens which require this navigation logic.
 
-However, this gets cumbersome at scale, as your root Journey class will become packed with many, many navigation operations. At this point, you can factor the Journey's navigation logic out into smaller, injectable 'router' classes that rely on the `Expedition`’s `Navigator` to navigate between pages.
-
 ```kotlin
 class MyExpedition : LegacyExpedition(...) {
   fun goTo2x() {
@@ -47,6 +45,8 @@ class Magellan1xScreen : Screen<...>(...) {
   }
 }
 ```
+
+Of course at scale, this root Journey class will become packed with many navigation operations. You can solve this by factoring the Journey's navigation logic into smaller, injectable 'router' classes that rely on the `Expedition`’s `Navigator` to navigate between pages.
 
 > **Warning**: avoid injecting these routers into Magellan 2.x components (`Journey`s or `Step`s), as this would allow children to navigate away from their parents without the parents' knowledge. While this is not technically wrong, it breaks navigational encapsulation, making it *much* harder to reason about. This is a similar idea to why all coroutines must live in a `CoroutineScope`.
 
