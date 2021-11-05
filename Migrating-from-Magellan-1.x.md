@@ -8,10 +8,6 @@ We put in a lot of work to make `Screen`s work almost exactly the same as before
 
 Coming soon!
 
-## Screens vs Steps
-
-Coming soon!
-
 # Interoperation with Magellan 1.x navigation
 
 While adopting Magellan 2.x, you will most likely have a period when some of your codebase is still using Magellan 1.x paradigms.
@@ -30,11 +26,11 @@ To rectify the two, attach a `LegacyExpedition` to your Activity. This serves as
 
 ## Navigating from 1.x `Screen`s → 2.x `Step`s/`Journey`s
 
-When navigating from 1.x components to 2.x ones, you have a few options. The main challenge is to provide navigational logic in a scalable way. As such, the solution you choose will depend on the size and complexity of your project.
+Recall that in idiomatic Magellan 2.x, navigation logic should be confined to navigator-owning objects. Therefore, while each Screen has a navigator reference, it's now considered a bad practice to use it directly. We'll need some creativity to properly scope our 1.x -> 2.x navigation operations.
 
-The simplest solution is to put navigation logic inside `Expedition` methods, and inject the `Expedition` into your `Screen`s. At a certain size, however, this gets cumbersome; the next simplest scaling solution is to break your `Expedition` up into smaller, injectable `Router`s that use the `Expedition`’s `Navigator` to navigate between pages.
+While your legacy code will lack the tree-like navigational structure of 2.x described above, you can think of your existing navigation graph as living under a 'root' Journey (see LegacyExpedition above). Playing this idea forward, we can achieve 2.x paradigms simply by placing any new navigation logic inside our root Journey class, and then injecting this Journey into Screens which require this navigation logic.
 
-> **Warning**: It's important avoid injecting these routers into Magellan 2.x components (`Journey`s or `Step`s), as this would allow children to navigate away from their parents without the parents' knowledge. While this is not technically wrong, it breaks navigational encapsulation, making it *much* harder to reason about. This is a similar idea to why all coroutines must live in a `CoroutineScope`.
+However, this gets cumbersome at scale, as your root Journey class will become packed with many, many navigation operations. At this point, you can factor the Journey's navigation logic out into smaller, injectable 'router' classes that rely on the `Expedition`’s `Navigator` to navigate between pages.
 
 ```kotlin
 class MyExpedition : LegacyExpedition(...) {
@@ -52,11 +48,13 @@ class Magellan1xScreen : Screen<...>(...) {
 }
 ```
 
+> **Warning**: avoid injecting these routers into Magellan 2.x components (`Journey`s or `Step`s), as this would allow children to navigate away from their parents without the parents' knowledge. While this is not technically wrong, it breaks navigational encapsulation, making it *much* harder to reason about. This is a similar idea to why all coroutines must live in a `CoroutineScope`.
+
 ## Navigating from 2.x `Step`s/`Journey`s → 1.x `Screen`s
 
-Navigating from 2.x to 1.x is simpler, as there is only one way to do it without breaking encapsulation: pass a navigational lambda down from the `Expedition`.
+Navigating from 2.x to 1.x requires less creativity, as there is only one way to do it without breaking encapsulation: pass a navigational lambda down from the `Expedition`.
 
-While it can be painful if you have many layers between the `Expedition` and the Journey requesting this navigation, this is actually the same pattern as you would use for any top-level (`Expedition`-level) navigation. It honors the navigational encapsulation that `Journey`s provide, i.e. that no child can directly perform navigation that affects its parent.
+While it can be painful if you have many layers between the `Expedition` and the Journey requesting this navigation, this is actually the same pattern as you would use for any top-level (`Expedition`-level) navigation. It honors the navigational encapsulation that `Journey`s provide, i.e. that child must perform navigation operations through their parent.
 
 ```kotlin
 class MyExpedition : LegacyExpedition(...) {
