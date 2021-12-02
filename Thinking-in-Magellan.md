@@ -45,12 +45,12 @@ You’ll notice a few things here right off the bat:
 
 `Step`'s lifecycle is similar to fragments or activities, but simpler.
 
-| State     | Enter event | Exit event  | Description                                                                                                                                                                  |
-| --------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Destroyed | N/A         | N/A         | Happens directly after `init` or after being destroyed.                                                                                                                 |
-| Created   | `create()`  | `destroy()` | This object is created, but is **not** currently displayed. At this point, but no views exist and no `Activity` context is held. This is a good time to perform dependency injection. |
-| Shown     | `show()`    | `hide()`    | This object is currently displayed (i.e. if it has an associated view, it exists and is being shown to the user). Analogous to `Activity.onStart()`/`Activity.onStop()`.                       |
-| Resumed   | `resume()`  | `pause`     | This object is currently in focus (i.e. if it has an associated view, it is receiving touch events from the user).                                                           |
+| State       | Enter event | Exit event  | Description                                                                                                                                                                  |
+| ----------- | ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Destroyed` | N/A         | N/A         | Happens directly after `init` or after being destroyed.                                                                                                                 |
+| `Created`   | `create()`  | `destroy()` | This object is created, but is **not** currently displayed. At this point, but no views exist and no `Activity` context is held. This is a good time to perform dependency injection. |
+| `Shown`     | `show()`    | `hide()`    | This object is currently displayed (i.e. if it has an associated view, it exists and is being shown to the user). Analogous to `Activity.onStart()`/`Activity.onStop()`.                       |
+| `Resumed`   | `resume()`  | `pause()`   | This object is currently in focus (i.e. if it has an associated view, it is receiving touch events from the user).                                                           |
 
 Add logic to a screen by overriding the appropriate method, just like you would in an Activity, Fragment, or lifecycle observer.
 
